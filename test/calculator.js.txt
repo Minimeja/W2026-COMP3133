@@ -1,0 +1,62 @@
+const { expect } = require("chai");
+const calc = require("../app/calculator");
+
+function logResult(name, expected, actual) {
+  if (expected === actual) {
+    console.log("PASS: " + name + " expected=" + expected + ", actual=" + actual);
+  } else {
+    console.log("FAIL: " + name + " expected=" + expected + ", actual=" + actual);
+  }
+}
+
+describe("Calculator Tests", function () {
+
+  it("add(5,2) PASS", function () {
+    const actual = calc.add(5, 2);
+    logResult("add(5,2)", 7, actual);
+    expect(actual).to.equal(7);
+  });
+
+  it("add(5,2) FAIL", function () {
+    const actual = calc.add(5, 2);
+    logResult("add(5,2)", 8, actual);
+    expect(actual).to.equal(8);
+  });
+
+  it("sub(5,2) PASS", function () {
+    const actual = calc.sub(5, 2);
+    logResult("sub(5,2)", 3, actual);
+    expect(actual).to.equal(3);
+  });
+
+  it("sub(5,2) FAIL", function () {
+    const actual = calc.sub(5, 2);
+    logResult("sub(5,2)", 5, actual);
+    expect(actual).to.equal(5);
+  });
+
+  it("mul(5,2) PASS", function () {
+    const actual = calc.mul(5, 2);
+    logResult("mul(5,2)", 10, actual);
+    expect(actual).to.equal(10);
+  });
+
+  it("mul(5,2) FAIL", function () {
+    const actual = calc.mul(5, 2);
+    logResult("mul(5,2)", 12, actual);
+    expect(actual).to.equal(12);
+  });
+
+  it("div(10,2) PASS", function () {
+    const actual = calc.div(10, 2);
+    logResult("div(10,2)", 5, actual);
+    expect(actual).to.equal(5);
+  });
+
+  it("div(10,2) FAIL", function () {
+    const actual = calc.div(10, 2);
+    logResult("div(10,2)", 2, actual);
+    expect(actual).to.equal(2);
+  });
+
+});
